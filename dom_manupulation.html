@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHANGEMENT, MODIFICATION VIA LE DOM</title>
+</head>
+<body>
+    <h2>CHANGEMENT, MODIFICATION  DU TEXTE, DES PARAGRAPHES VIA LE DOM</h2>
+    <p id="changeText">Un texte simple : version 1</p>
+    <button  onclick="modify()" > modifier le text</button>
+    
+</body>
+
+<script>
+    function modify (){
+        let texte = document.getElementById("changeText");
+        texte.innerHTML = " Le texte a été changé grace au JS";
+
+    }
+</script>
+</html>
