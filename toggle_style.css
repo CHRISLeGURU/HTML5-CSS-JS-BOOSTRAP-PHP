@@ -1,0 +1,20 @@
+.carre-normal{
+    width: 100px;
+    height: 100px;
+    background-color: aqua;
+    border: 3px solid black;
+    margin-top: 20px;
+}
+
+.carre-normal p {
+ text-align: center;
+
+}
+
+
+
+.carre-actif {
+    background-color: chartreuse;
+    border-radius: 12px;
+
+}

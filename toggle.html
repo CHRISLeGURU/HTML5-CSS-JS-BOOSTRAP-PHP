@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOGGLE MODIFICATION</title>
+    <link rel="stylesheet" href="toggle_style.css">
+</head>
+<body>
+    <h2>LA COULEUR DU CARRE SERA MODIFIE AU CLIC </h2>
+    <div class="carre-normal" id="carre">
+        <p id="parrag">Hello</p>
+    </div>
+
+    <button id="changeC" onclick="changeC()">switch</button>
+
+    <script>
+        
+        
+        
+
+        function changeC (){
+            document.getElementById("carre").classList.toggle('carre-actif');
+            document.getElementById("parrag").innerHTML = "modifié ";
+        }
+
+    </script>
+    
+</body>
+</html>
