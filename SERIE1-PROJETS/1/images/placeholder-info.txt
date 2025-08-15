@@ -1,0 +1,10 @@
+Dossier images pour la maison de couture
+
+Images nécessaires pour le site :
+- atelier-couture.jpg : Photo de l'atelier de couture
+- robe-mariee.jpg : Photo d'une robe de mariée
+- retouches.jpg : Photo illustrant les services de retouches
+- costume-mesure.jpg : Photo d'un costume sur mesure
+- accessoires.jpg : Photo d'accessoires de mode
+
+Vous pouvez remplacer ces images par vos propres photos ou utiliser des images libres de droits.
