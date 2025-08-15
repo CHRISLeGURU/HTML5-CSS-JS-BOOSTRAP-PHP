@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Contact</title>
+    <link rel="stylesheet" href="contact-style.css">
+</head>
+<body>
+    <div class="contact-container">
+        <header class="contact-header">
+            <h1>Contactez-nous</h1>
+            <p>Nous serions ravis d'avoir de vos nouvelles</p>
+        </header>
+
+        <div class="form-container">
+            <form id="contactForm" class="contact-form" novalidate>
+                <!-- Champ Nom -->
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" name="nom" required>
+                    <span class="error-message" id="nomError"></span>
+                </div>
+
+                <!-- Champ Email -->
+                <div class="form-group">
+                    <label for="email">Adresse email *</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Champ Sujet -->
+                <div class="form-group">
+                    <label for="sujet">Sujet *</label>
+                    <input type="text" id="sujet" name="sujet" required>
+                    <span class="error-message" id="sujetError"></span>
+                </div>
+
+                <!-- Champ Message -->
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                    <span class="error-message" id="messageError"></span>
+                </div>
+
+                <!-- Bouton d'envoi -->
+                <div class="form-group">
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Envoyer le message</span>
+                        <span class="btn-loading" style="display: none;">Envoi en cours...</span>
+                    </button>
+                </div>
+
+                <!-- Messages de statut -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <div class="success-text">
+                        <h3>Message envoyé avec succès !</h3>
+                        <p>Nous vous répondrons dans les plus brefs délais.</p>
+                    </div>
+                </div>
+
+                <div id="generalError" class="general-error" style="display: none;">
+                    <div class="error-icon">⚠</div>
+                    <div class="error-text">
+                        <h3>Erreur de validation</h3>
+                        <p>Veuillez corriger les erreurs ci-dessus avant de soumettre le formulaire.</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+
+    <script src="contact-script.js"></script>
+</body>
+</html>
