@@ -22,7 +22,7 @@ const messageError = document.getElementById('messageError');
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Initialisation
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeForm();
 });
 
@@ -32,13 +32,13 @@ function initializeForm() {
     emailInput.addEventListener('blur', () => validateField('email'));
     sujetInput.addEventListener('blur', () => validateField('sujet'));
     messageInput.addEventListener('blur', () => validateField('message'));
-    
+
     // Nettoyer les erreurs quand l'utilisateur tape
     nomInput.addEventListener('input', () => clearFieldError('nom'));
     emailInput.addEventListener('input', () => clearFieldError('email'));
     sujetInput.addEventListener('input', () => clearFieldError('sujet'));
     messageInput.addEventListener('input', () => clearFieldError('message'));
-    
+
     // Gérer la soumission du formulaire
     form.addEventListener('submit', handleFormSubmit);
 }
@@ -48,12 +48,12 @@ function validateField(fieldName) {
     const field = document.getElementById(fieldName);
     const errorElement = document.getElementById(fieldName + 'Error');
     const formGroup = field.closest('.form-group');
-    
+
     let isValid = true;
     let errorMessage = '';
-    
+
     // Validation selon le type de champ
-    switch(fieldName) {
+    switch (fieldName) {
         case 'nom':
             if (!field.value.trim()) {
                 errorMessage = 'Le nom est obligatoire';
@@ -63,7 +63,7 @@ function validateField(fieldName) {
                 isValid = false;
             }
             break;
-            
+
         case 'email':
             if (!field.value.trim()) {
                 errorMessage = 'L\'adresse email est obligatoire';
@@ -73,7 +73,7 @@ function validateField(fieldName) {
                 isValid = false;
             }
             break;
-            
+
         case 'sujet':
             if (!field.value.trim()) {
                 errorMessage = 'Le sujet est obligatoire';
@@ -83,7 +83,7 @@ function validateField(fieldName) {
                 isValid = false;
             }
             break;
-            
+
         case 'message':
             if (!field.value.trim()) {
                 errorMessage = 'Le message est obligatoire';
@@ -94,14 +94,14 @@ function validateField(fieldName) {
             }
             break;
     }
-    
+
     // Afficher ou masquer l'erreur
     if (!isValid) {
         showFieldError(formGroup, errorElement, errorMessage);
     } else {
         hideFieldError(formGroup, errorElement);
     }
-    
+
     return isValid;
 }
 
@@ -128,7 +128,7 @@ function clearFieldError(fieldName) {
     const field = document.getElementById(fieldName);
     const errorElement = document.getElementById(fieldName + 'Error');
     const formGroup = field.closest('.form-group');
-    
+
     if (formGroup.classList.contains('error')) {
         hideFieldError(formGroup, errorElement);
     }
@@ -140,25 +140,25 @@ function validateForm() {
     const emailValid = validateField('email');
     const sujetValid = validateField('sujet');
     const messageValid = validateField('message');
-    
+
     return nomValid && emailValid && sujetValid && messageValid;
 }
 
 // Gérer la soumission du formulaire
 function handleFormSubmit(e) {
     e.preventDefault();
-    
+
     // Masquer les messages précédents
     hideMessages();
-    
+
     // Valider le formulaire
     const isValid = validateForm();
-    
+
     if (!isValid) {
         showGeneralError();
         return;
     }
-    
+
     // Simuler l'envoi du formulaire
     submitForm();
 }
@@ -169,20 +169,20 @@ function submitForm() {
     submitBtn.disabled = true;
     btnText.style.display = 'none';
     btnLoading.style.display = 'flex';
-    
+
     // Simuler un délai d'envoi (2 secondes)
     setTimeout(() => {
         // Réactiver le bouton
         submitBtn.disabled = false;
         btnText.style.display = 'block';
         btnLoading.style.display = 'none';
-        
+
         // Afficher le message de succès
         showSuccessMessage();
-        
+
         // Réinitialiser le formulaire
         resetForm();
-        
+
     }, 2000);
 }
 
@@ -190,7 +190,7 @@ function submitForm() {
 function showSuccessMessage() {
     successMessage.style.display = 'flex';
     successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    
+
     // Masquer le message après 5 secondes
     setTimeout(() => {
         successMessage.style.display = 'none';
@@ -201,7 +201,7 @@ function showSuccessMessage() {
 function showGeneralError() {
     generalError.style.display = 'flex';
     generalError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    
+
     // Masquer le message après 5 secondes
     setTimeout(() => {
         generalError.style.display = 'none';
@@ -217,11 +217,11 @@ function hideMessages() {
 // Réinitialiser le formulaire
 function resetForm() {
     form.reset();
-    
+
     // Nettoyer toutes les erreurs
     const formGroups = document.querySelectorAll('.form-group');
     const errorMessages = document.querySelectorAll('.error-message');
-    
+
     formGroups.forEach(group => group.classList.remove('error'));
     errorMessages.forEach(error => {
         error.classList.remove('show');
@@ -232,9 +232,9 @@ function resetForm() {
 // Validation en temps réel améliorée
 function setupRealTimeValidation() {
     const inputs = [nomInput, emailInput, sujetInput, messageInput];
-    
+
     inputs.forEach(input => {
-        input.addEventListener('input', function() {
+        input.addEventListener('input', function () {
             // Validation en temps réel après que l'utilisateur ait commencé à taper
             if (this.value.length > 0) {
                 setTimeout(() => {
@@ -246,13 +246,13 @@ function setupRealTimeValidation() {
 }
 
 // Gestion des raccourcis clavier
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     // Ctrl + Enter pour soumettre le formulaire
     if (e.ctrlKey && e.key === 'Enter') {
         e.preventDefault();
         form.dispatchEvent(new Event('submit'));
     }
-    
+
     // Échap pour fermer les messages
     if (e.key === 'Escape') {
         hideMessages();
@@ -262,11 +262,11 @@ document.addEventListener('keydown', function(e) {
 // Animation d'entrée pour les champs du formulaire
 function animateFormFields() {
     const formGroups = document.querySelectorAll('.form-group');
-    
+
     formGroups.forEach((group, index) => {
         group.style.opacity = '0';
         group.style.transform = 'translateY(20px)';
-        
+
         setTimeout(() => {
             group.style.transition = 'all 0.5s ease';
             group.style.opacity = '1';
@@ -287,7 +287,7 @@ function validateEmailAdvanced(email) {
     if (email.length > 254) return false;
     if (email.startsWith('.') || email.endsWith('.')) return false;
     if (email.includes('..')) return false;
-    
+
     return emailRegex.test(email);
 }
 
@@ -302,13 +302,13 @@ function setupCharacterCounter() {
         opacity: 0.7;
         margin-top: 5px;
     `;
-    
+
     messageInput.parentNode.appendChild(counter);
-    
-    messageInput.addEventListener('input', function() {
+
+    messageInput.addEventListener('input', function () {
         const remaining = maxLength - this.value.length;
         counter.textContent = `${this.value.length}/${maxLength} caractères`;
-        
+
         if (remaining < 50) {
             counter.style.color = '#ff6b6b';
         } else {
@@ -318,7 +318,7 @@ function setupCharacterCounter() {
 }
 
 // Initialiser les fonctionnalités avancées
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     setTimeout(() => {
         animateFormFields();
         setupRealTimeValidation();

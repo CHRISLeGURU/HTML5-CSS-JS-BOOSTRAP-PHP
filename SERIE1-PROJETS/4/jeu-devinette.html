@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Devinette</title>
+    <link rel="stylesheet" href="jeu-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🎯 Jeu de Devinette</h1>
+            <p>Devinez le nombre mystère entre 1 et 500 !</p>
+        </header>
+
+        <div class="game-content">
+            <!-- Statistiques du jeu -->
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Essais</span>
+                    <span class="stat-value" id="attempts">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Meilleur score</span>
+                    <span class="stat-value" id="bestScore">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Parties jouées</span>
+                    <span class="stat-value" id="gamesPlayed">0</span>
+                </div>
+            </div>
+
+            <!-- Zone de jeu principale -->
+            <div class="game-area">
+                <div class="number-display">
+                    <span class="range-text">Nombre entre 1 et 500</span>
+                </div>
+
+                <!-- Message de feedback -->
+                <div id="gameMessage" class="game-message">
+                    <div class="message-icon">🤔</div>
+                    <div class="message-text">
+                        <h3>Prêt à jouer ?</h3>
+                        <p>Entrez votre première supposition ci-dessous</p>
+                    </div>
+                </div>
+
+                <!-- Formulaire de saisie -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <input type="number" id="guessInput" min="1" max="500" placeholder="Votre supposition...">
+                        <button id="submitGuess" class="guess-btn">
+                            <span>Deviner</span>
+                        </button>
+                    </div>
+                    <div class="input-hint">
+                        Entrez un nombre entre 1 et 500
+                    </div>
+                </div>
+
+                <!-- Historique des tentatives -->
+                <div id="guessHistory" class="guess-history" style="display: none;">
+                    <h4>Historique des tentatives</h4>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+
+                <!-- Bouton rejouer -->
+                <button id="playAgain" class="play-again-btn" style="display: none;">
+                    🎮 Nouvelle partie
+                </button>
+            </div>
+        </div>
+
+        <!-- Règles du jeu -->
+        <div class="game-rules">
+            <h4>📋 Règles du jeu</h4>
+            <ul>
+                <li>L'ordinateur choisit un nombre secret entre 1 et 500</li>
+                <li>Vous devez deviner ce nombre en un minimum d'essais</li>
+                <li>Après chaque tentative, vous recevrez un indice</li>
+                <li>Essayez de battre votre meilleur score !</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="jeu-script.js"></script>
+</body>
+</html>
