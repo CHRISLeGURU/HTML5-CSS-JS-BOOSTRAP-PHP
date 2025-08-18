@@ -1,0 +1,18 @@
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #4caf50, #2196f3);
+  width: 0%;
+  z-index: 9999;
+  transition: width 0.2s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+.long-content {
+  margin-top: 24px;
+  padding: 24px;
+  font-size: 1.2em;
+  line-height: 2;
+}
