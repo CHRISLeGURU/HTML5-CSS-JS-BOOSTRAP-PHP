@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de Navigation Responsive</title>
+    <link rel="stylesheet" href="menu-style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">MonSite</div>
+        <button class="navbar-toggler" id="navbarToggler" aria-label="Ouvrir le menu">
+            <span class="hamburger"></span>
+        </button>
+        <ul class="navbar-menu" id="navbarMenu">
+            <li><a href="#accueil">Accueil</a></li>
+            <li class="dropdown">
+                <a href="#services" class="dropdown-toggle">Services</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#web">Web</a></li>
+                    <li><a href="#mobile">Mobile</a></li>
+                    <li><a href="#design">Design</a></li>
+                </ul>
+            </li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li class="dropdown">
+                <a href="#contact" class="dropdown-toggle">Contact</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#email">Email</a></li>
+                    <li><a href="#tel">Téléphone</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="presentation">
+        <div class="presentation-content">
+            <h2>Bienvenue sur notre site !</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse euismod, urna eu tincidunt consectetur, nisi nisl aliquam massa, nec cursus enim erat eu erat. Vivamus euismod, sapien nec laoreet dictum, enim erat facilisis urna, at cursus enim erat eu erat.
+            </p>
+            <img src="../../public/images/20250705_011559.jpg" alt="Présentation" class="presentation-img" style="max-width:350px;width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);margin-top:1rem;">
+        </div>
+    </section>
+
+    <script src="menu-script.js"></script>
+</body>
+</html>
