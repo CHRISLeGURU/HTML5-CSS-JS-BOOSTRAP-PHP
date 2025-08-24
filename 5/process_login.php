@@ -1,5 +1,5 @@
 <?php
-
+// srcipt php de trairement lors du login
 // fihier de traitement de la connexion des users
 
 // demarrer la session
